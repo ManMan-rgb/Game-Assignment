@@ -1,7 +1,11 @@
+import Character from "./character";
+
 let cloud1;
 let cloud2;
 let cloud3;
 let grass;
+
+const gameCharacter = new Character(100, 370, 40, 40);
 
 function preload() {
     cloud1 = loadImage('assets/cloud1.png');
@@ -30,7 +34,5 @@ function draw() {
     }
 
     //character
-    fill('red');
-    noStroke();
-    rect(100, 370, 40, 40);
+    gameCharacter.draw();
 }
