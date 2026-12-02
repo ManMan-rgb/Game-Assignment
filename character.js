@@ -26,6 +26,16 @@ export default class Character {
         if (keyIsDown(68) || keyIsDown(RIGHT_ARROW)) {
             this.xPos += this.xSpeed;
         }
+
+        //left canvas boundary
+        if (this.xPos < 0) {
+            this.xPos = 0;
+        }
+
+        //right canvas boundary
+        if (this.xPos + this.width > 800) {
+            this.xPos = 800 - this.width;
+        }
     }
 
     //falling
