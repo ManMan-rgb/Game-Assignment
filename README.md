@@ -23,7 +23,8 @@ while the environment scrolls horizontally.
 - [x] Background and clouds
 - [x] Grass textures
 - [x] Character class
-- [ ] Character movement
+- [x] Character movement (A/D and arrow keys)
+- [ ] Canvas boundaries
 - [ ] Gravity and automatic jumping
 - [ ] Collision detection
 - [ ] Platform generation
@@ -49,4 +50,4 @@ while the environment scrolls horizontally.
 
 ## Status
 
-Currently in development.
+Currently in development. Character movement is implemented.
