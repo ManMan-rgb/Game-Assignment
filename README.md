@@ -24,9 +24,10 @@ while the environment scrolls horizontally.
 - [x] Grass textures
 - [x] Character class
 - [x] Character movement (A/D and arrow keys)
+- [x] Gravity and automatic jumping
+- [x] Collision with the grass
 - [ ] Canvas boundaries
-- [ ] Gravity and automatic jumping
-- [ ] Collision detection
+- [ ] Platform collision
 - [ ] Platform generation
 - [ ] Moving platforms
 - [ ] Breaking platforms
@@ -50,4 +51,5 @@ while the environment scrolls horizontally.
 
 ## Status
 
-Currently in development. Character movement is implemented.
+Currently in development. Character movement, gravity, 
+grass collision and automatic jumping is implemented.

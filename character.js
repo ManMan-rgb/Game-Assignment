@@ -6,7 +6,9 @@ export default class Character {
         this.yPos = y;
         this.width = width;
         this.height = height;
-        this.speed = 5;
+        this.xSpeed = 5;
+        this.ySpeed = 0;
+        this.gravity = 0.5;
     }
 
     //draw the character
@@ -19,10 +21,27 @@ export default class Character {
     //move the character
     move() {
         if (keyIsDown(65) || keyIsDown(LEFT_ARROW)) {
-            this.xPos -= this.speed;
+            this.xPos -= this.xSpeed;
         }
         if (keyIsDown(68) || keyIsDown(RIGHT_ARROW)) {
-            this.xPos += this.speed;
+            this.xPos += this.xSpeed;
         }
+    }
+
+    //falling
+    falling() {
+        this.ySpeed += this.gravity;
+        this.yPos += this.ySpeed;
+
+        //collision with the grass
+        if (this.yPos + this.height >= 410) {
+            this.yPos = 410 - this.height;
+            this.jump();
+        }
+    }
+
+    //automatic jump
+    jump() {
+        this.ySpeed = -12;
     }
 }

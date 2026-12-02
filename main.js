@@ -37,8 +37,10 @@ function draw() {
         image(grass, x, 410, 40, 40);
     }
 
-    //draw the character
-    gameCharacter.draw();
     //move the character
     gameCharacter.move();
+    //falling
+    gameCharacter.falling();
+    //draw the character
+    gameCharacter.draw();
 }
