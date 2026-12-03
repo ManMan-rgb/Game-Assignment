@@ -30,7 +30,7 @@ const gameScore = new Score();
 
 // create the platforms
 const gamePlatforms = [
-    new Platform(200, 300, 3)
+    new Platform(350, 300, 3)
 ];
 
 //load game assets
@@ -83,7 +83,7 @@ function draw() {
         gameScore.update(oldX, gameCharacter.xPos);
 
         //falling
-        gameCharacter.falling();
+        gameCharacter.falling(gamePlatforms);
 
         // draw the platforms
         for (let i = 0; i < gamePlatforms.length; i++) {

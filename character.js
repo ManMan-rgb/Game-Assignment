@@ -38,20 +38,49 @@ export default class Character {
         }
     }
 
-    //falling
-    falling() {
-        this.ySpeed += this.gravity;
-        this.yPos += this.ySpeed;
+    //falling & platforms
+    falling(platforms) {
 
-        //collision with the grass
-        if (this.yPos + this.height >= 410) {
-            this.yPos = 410 - this.height;
+    // save the previous position
+    let previousY = this.yPos;
+
+    // apply gravity
+    this.ySpeed += this.gravity;
+    this.yPos += this.ySpeed;
+
+    // check collision with platforms
+    for (let i = 0; i < platforms.length; i++) {
+
+        if (
+            this.ySpeed > 0 &&
+            previousY + this.height <= platforms[i].y &&
+            this.yPos + this.height >= platforms[i].y &&
+            this.xPos + this.width > platforms[i].x &&
+            this.xPos < platforms[i].x + platforms[i].width
+        ) {
+
+            this.yPos = platforms[i].y - this.height;
             this.jump();
+
+            break;
+
         }
+
+    }
+
+    // collision with the grass
+    if (this.yPos + this.height >= 410) {
+
+        this.yPos = 410 - this.height;
+        this.jump();
+
+    }
+
     }
 
     //automatic jump
     jump() {
         this.ySpeed = -12;
     }
+
 }
