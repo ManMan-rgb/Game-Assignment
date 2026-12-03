@@ -17,6 +17,12 @@ while the environment scrolls horizontally.
 - D / Right Arrow: Move right
 - Automatic jumping
 
+## Score System
+
+- Earn 15 points for every 20 pixels moved to the right.
+- Moving left does not increase the score.
+- The score is displayed in the top-left corner.
+
 ## Development Progress
 
 - [x] Game canvas
@@ -33,12 +39,12 @@ while the environment scrolls horizontally.
 - [x] Custom font and title
 - [x] Functional PLAY button
 - [x] Transition from start screen to gameplay
+- [x] Score system
 - [ ] Platform collision
 - [ ] Platform generation
 - [ ] Moving platforms
 - [ ] Breaking platforms
 - [ ] Horizontal scrolling
-- [ ] Score system
 - [ ] Game over screen
 - [ ] Restart functionality
 
@@ -62,3 +68,6 @@ are implemented.
 
 The start screen is functional, including a custom font,
 an image-based PLAY button and a transition to gameplay.
+
+The scoring system is now implemented and displays the
+player's score during gameplay.

@@ -1,6 +1,7 @@
 import Character from "./character";
 import Screen from "./screen";
 import Button from "./button";
+import Score from "./score";
 
 //font
 let gameFont;
@@ -22,6 +23,9 @@ const gameCharacter = new Character(100, 370, 40, 40);
 
 //create the screen
 const gameScreen = new Screen();
+
+//create the score
+const gameScore = new Score();
 
 //load game assets
 function preload() {
@@ -62,12 +66,23 @@ function draw() {
 
     //playing screen
     if (gameState === "playing") {
+
+        //save old position
+        let oldX = gameCharacter.xPos;
+
         //move the character
         gameCharacter.move();
+
+        //update score
+        gameScore.update(oldX, gameCharacter.xPos);
+
         //falling
         gameCharacter.falling();
+
         //draw the character
         gameCharacter.draw();
+
+        gameScore.draw(gameFont);
     }
 }
 
