@@ -1,13 +1,27 @@
 import Character from "./character";
+import Screen from "./screen";
+import Button from "./button";
+
+//font
+let gameFont;
 
 //image variables
 let cloud1;
 let cloud2;
 let cloud3;
 let grass;
+let button;
+let startButton;
+
+
+//game state
+let gameState = "start";
 
 //create the character
 const gameCharacter = new Character(100, 370, 40, 40);
+
+//create the screen
+const gameScreen = new Screen();
 
 //load game assets
 function preload() {
@@ -15,11 +29,14 @@ function preload() {
     cloud2 = loadImage('assets/cloud2.png');
     cloud3 = loadImage('assets/cloud3.png');
     grass = loadImage('assets/grassMid.png');
+    button = loadImage('assets/play-button.png');
+    gameFont = loadFont('assets/Potato_sans-Black.otf');
 }
 
 //create the game canvas
 function setup() {
     createCanvas(800, 450);
+    startButton = new Button (button, 340, 200, 120, 50);
 }
 
 function draw() {
@@ -37,10 +54,25 @@ function draw() {
         image(grass, x, 410, 40, 40);
     }
 
-    //move the character
-    gameCharacter.move();
-    //falling
-    gameCharacter.falling();
-    //draw the character
-    gameCharacter.draw();
+    //start screen
+    if (gameState === "start"){
+        gameScreen.startScreen(gameFont);
+        startButton.draw();
+    }
+
+    //playing screen
+    if (gameState === "playing") {
+        //move the character
+        gameCharacter.move();
+        //falling
+        gameCharacter.falling();
+        //draw the character
+        gameCharacter.draw();
+    }
+}
+
+function mouseClicked() {
+    if (gameState === "start" && startButton.isHovered()) {
+        gameState = "playing";
+    }
 }

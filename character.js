@@ -1,7 +1,7 @@
 export default class Character {
 
     //set the character's position and size
-    constructor(x, y, width, height){
+    constructor(x, y, width, height) {
         this.xPos = x;
         this.yPos = y;
         this.width = width;
