@@ -2,6 +2,7 @@ import Character from "./character";
 import Screen from "./screen";
 import Button from "./button";
 import Score from "./score";
+import Platform from "./platform";
 
 //font
 let gameFont;
@@ -26,6 +27,11 @@ const gameScreen = new Screen();
 
 //create the score
 const gameScore = new Score();
+
+// create the platforms
+const gamePlatforms = [
+    new Platform(200, 300, 3)
+];
 
 //load game assets
 function preload() {
@@ -78,6 +84,11 @@ function draw() {
 
         //falling
         gameCharacter.falling();
+
+        // draw the platforms
+        for (let i = 0; i < gamePlatforms.length; i++) {
+            gamePlatforms[i].draw();
+        }
 
         //draw the character
         gameCharacter.draw();
