@@ -27,13 +27,18 @@ while the environment scrolls horizontally.
 - [x] Gravity and automatic jumping
 - [x] Collision with the grass
 - [x] Canvas boundaries
+- [x] Screen class
+- [x] Button class
+- [x] Start screen
+- [x] Custom font and title
+- [x] Functional PLAY button
+- [x] Transition from start screen to gameplay
 - [ ] Platform collision
 - [ ] Platform generation
 - [ ] Moving platforms
 - [ ] Breaking platforms
 - [ ] Horizontal scrolling
 - [ ] Score system
-- [ ] Start screen
 - [ ] Game over screen
 - [ ] Restart functionality
 
@@ -51,5 +56,9 @@ while the environment scrolls horizontally.
 
 ## Status
 
-Currently in development. Character movement, gravity, 
-grass collision, automatic jumping and canvas boundaries are implemented.
+Currently in development. Character movement, gravity,
+grass collision, automatic jumping and canvas boundaries
+are implemented.
+
+The start screen is functional, including a custom font,
+an image-based PLAY button and a transition to gameplay.
