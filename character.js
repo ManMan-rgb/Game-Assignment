@@ -12,10 +12,8 @@ export default class Character {
     }
 
     //draw the character
-    draw() {
-        noStroke();
-        fill('red');
-        rect(this.xPos, this.yPos, this.width, this.height);
+    draw(cube) {
+        image(cube, this.xPos, this.yPos, this.width, this.height);
     }
 
     //move the character

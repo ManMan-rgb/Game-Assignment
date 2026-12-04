@@ -14,7 +14,7 @@ let cloud3;
 let grass;
 let button;
 let startButton;
-
+let cube;
 
 //game state
 let gameState = "start";
@@ -41,6 +41,7 @@ function preload() {
     grass = loadImage('assets/grassMid.png');
     button = loadImage('assets/play-button.png');
     gameFont = loadFont('assets/Potato_sans-Black.otf');
+    cube = loadImage('assets/gd-cube.png');
 }
 
 //create the game canvas
@@ -91,7 +92,7 @@ function draw() {
         }
 
         //draw the character
-        gameCharacter.draw();
+        gameCharacter.draw(cube);
 
         gameScore.draw(gameFont);
     }

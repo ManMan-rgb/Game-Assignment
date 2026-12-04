@@ -1,7 +1,6 @@
 # Side-Scrolling Platformer
 
-A 2D platformer game inspired by Doodle Jump, developed
-using JavaScript and p5.js.
+A 2D platformer game, developed using JavaScript and p5.js.
 
 ## About the Project
 
@@ -40,13 +39,16 @@ while the environment scrolls horizontally.
 - [x] Functional PLAY button
 - [x] Transition from start screen to gameplay
 - [x] Score system
-- [ ] Platform collision
-- [ ] Platform generation
+- [x] Platform collision
 - [ ] Moving platforms
 - [ ] Breaking platforms
 - [ ] Horizontal scrolling
-- [ ] Game over screen
-- [ ] Restart functionality
+- [ ] Optionally some simple platform textures?
+- [x] Simple game character art?
+- [ ] Make gd-cube match the actual hitbox
+- [ ] Game-over screen
+- [ ] Restart functionality (r to restart, or possibly 'esc' for pause menu)
+- [ ] Horizontal Platform generation
 
 ## Technologies
 
@@ -63,11 +65,25 @@ while the environment scrolls horizontally.
 ## Status
 
 Currently in development. Character movement, gravity,
-grass collision, automatic jumping and canvas boundaries
-are implemented.
+grass collision, one-way platforms with collision prototype, automatic jumping and some canvas boundaries are implemented. 
 
 The start screen is functional, including a custom font,
 an image-based PLAY button and a transition to gameplay.
+Simple ground textures were implemented.
 
 The scoring system is now implemented and displays the
 player's score during gameplay.
+
+## Newest Changes Summarized
+
+1. I got a pass-though one-way platform with collision from the top working (look in 'platform.js', collision in 'character.js' & implementation in 'main.js'). Maybe we could give it some simple textures later on, like we did with the grond... 
+
+2. I fixed a GaMe bReAkInG! score glitch in score.js in which you could cover the same distance twice and double your score indefinitely. Where:
+- Every 20 new pixels of progress = 15 points.
+- Moving backwards = 0 points.
+- Added: Returning to a previously reached position = 0 points.
+- And then gaining points when passing the furthest-reached point again. 
+
+wow, such good devs we are
+
+3. Got a simple geometry dash cube .png and upscayled it (in assets: named "gd-cube" implemented in main.js and changed in character.js, should we do some cooler design ourselves?)
