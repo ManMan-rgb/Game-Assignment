@@ -21,6 +21,7 @@ export default class Character {
         if (keyIsDown(65) || keyIsDown(LEFT_ARROW)) {
             this.xPos -= this.xSpeed;
         }
+
         if (keyIsDown(68) || keyIsDown(RIGHT_ARROW)) {
             this.xPos += this.xSpeed;
         }
@@ -50,6 +51,7 @@ export default class Character {
     for (let i = 0; i < platforms.length; i++) {
 
         if (
+            platforms[i].isBroken === false &&
             this.ySpeed > 0 &&
             previousY + this.height <= platforms[i].y &&
             this.yPos + this.height >= platforms[i].y &&
@@ -57,8 +59,16 @@ export default class Character {
             this.xPos < platforms[i].x + platforms[i].width
         ) {
 
+            // collision detected, set the character's position to the top of the platform
             this.yPos = platforms[i].y - this.height;
             this.jump();
+
+            // if the platform is type "breaking", mark it as broken
+             if (platforms[i].type === "breaking") {
+                
+                platforms[i].isBroken = true;
+                
+            }
 
             break;
 
@@ -70,6 +80,7 @@ export default class Character {
     if (this.yPos + this.height >= 410) {
 
         this.yPos = 410 - this.height;
+        
         this.jump();
 
     }
@@ -78,7 +89,9 @@ export default class Character {
 
     //automatic jump
     jump() {
+        
         this.ySpeed = -12;
+
     }
 
 }

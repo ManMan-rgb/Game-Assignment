@@ -30,7 +30,10 @@ const gameScore = new Score();
 
 // create the platforms
 const gamePlatforms = [
-    new Platform(350, 300, 3)
+    new Platform(100, 300, 3, "normal"),
+    new Platform(300, 250, 1, "moving"),
+    new Platform(720, 200, 2, "breaking"),
+    new Platform(720, 300, 1, "breaking"),
 ];
 
 //load game assets
@@ -88,12 +91,12 @@ function draw() {
 
         // draw the platforms
         for (let i = 0; i < gamePlatforms.length; i++) {
+            gamePlatforms[i].movePlatform();
             gamePlatforms[i].draw();
         }
 
         //draw the character
         gameCharacter.draw(cube);
-
         gameScore.draw(gameFont);
     }
 }

@@ -40,12 +40,12 @@ while the environment scrolls horizontally.
 - [x] Transition from start screen to gameplay
 - [x] Score system
 - [x] Platform collision
-- [ ] Moving platforms
-- [ ] Breaking platforms
+- [x] Moving platforms
+- [x] Breaking platforms
 - [ ] Horizontal scrolling
 - [ ] Optionally some simple platform textures?
 - [x] Simple game character art?
-- [ ] Make gd-cube match the actual hitbox
+- [x] Make gd-cube match the actual hitbox
 - [ ] Game-over screen
 - [ ] Restart functionality (r to restart, or possibly 'esc' for pause menu)
 - [ ] Horizontal Platform generation
@@ -65,7 +65,7 @@ while the environment scrolls horizontally.
 ## Status
 
 Currently in development. Character movement, gravity,
-grass collision, one-way platforms with collision prototype, automatic jumping and some canvas boundaries are implemented. 
+grass collision automatic jumping and some canvas boundaries are implemented. As well as 3 different types of platforms (normal, moving, & breaking) with collision are working. 
 
 The start screen is functional, including a custom font,
 an image-based PLAY button and a transition to gameplay.
@@ -84,6 +84,18 @@ player's score during gameplay.
 - Added: Returning to a previously reached position = 0 points.
 - And then gaining points when passing the furthest-reached point again. 
 
-wow, such good devs we are
+wow, i feel like a dev already
 
 3. Got a simple geometry dash cube .png and upscayled it (in assets: named "gd-cube" implemented in main.js and changed in character.js, should we do some cooler design ourselves?)
+
+## Newest Changes Summarized v2
+
+1. Made 2 new platform types within the platform class, currently color coated to show the difference (blue = moving, red = breaking). The platforms are currently stationary. 
+
+2. Made a simple moving platform in 'platform.js'
+
+3. Made a simple breaking platform in 'platform.js' and made a revision in 'character.js' under the "check collision with platforms"
+
+- both platforms seem to be working
+
+4. Added some more notes in the code 
