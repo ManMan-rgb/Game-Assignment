@@ -50,10 +50,6 @@ while the environment scrolls horizontally.
 - [ ] Platform Generation
 - [ ] Optionally some simple platform textures?
 
-- [ ] Game-over screen
-- [ ] Restart functionality (r to restart, or possibly 'esc' for pause menu)
-- [ ] Horizontal Platform generation
-
 ## Technologies
 
 - JavaScript
