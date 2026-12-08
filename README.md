@@ -42,10 +42,14 @@ while the environment scrolls horizontally.
 - [x] Platform collision
 - [x] Moving platforms
 - [x] Breaking platforms
-- [ ] Horizontal scrolling
-- [ ] Optionally some simple platform textures?
 - [x] Simple game character art?
 - [x] Make gd-cube match the actual hitbox
+- [ ] Horizontal scrolling
+- [ ] Keep initial grass platform, but make it where Ground kills you (x for death spot)
+- [ ] Game Over condition and Restart Screen implementations (score + time)
+- [ ] Platform Generation
+- [ ] Optionally some simple platform textures?
+
 - [ ] Game-over screen
 - [ ] Restart functionality (r to restart, or possibly 'esc' for pause menu)
 - [ ] Horizontal Platform generation
@@ -62,7 +66,7 @@ while the environment scrolls horizontally.
 - `main`: Stable version of the game.
 - Individual branches: Development and testing.
 
-## Status
+### Status
 
 Currently in development. Character movement, gravity,
 grass collision automatic jumping and some canvas boundaries are implemented. As well as 3 different types of platforms (normal, moving, & breaking) with collision are working. 
@@ -74,7 +78,7 @@ Simple ground textures were implemented.
 The scoring system is now implemented and displays the
 player's score during gameplay.
 
-## Newest Changes Summarized
+### Newest Changes Summarized
 
 1. I got a pass-though one-way platform with collision from the top working (look in 'platform.js', collision in 'character.js' & implementation in 'main.js'). Maybe we could give it some simple textures later on, like we did with the grond... 
 
@@ -88,7 +92,7 @@ wow, i feel like a dev already
 
 3. Got a simple geometry dash cube .png and upscayled it (in assets: named "gd-cube" implemented in main.js and changed in character.js, should we do some cooler design ourselves?)
 
-## Newest Changes Summarized v2
+### Newest Changes Summarized v2
 
 1. Made 2 new platform types within the platform class, currently color coated to show the difference (blue = moving, red = breaking). The platforms are currently stationary. 
 
