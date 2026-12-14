@@ -1,4 +1,3 @@
-
 export default class Platform {
 
     // create the platform

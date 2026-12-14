@@ -19,6 +19,9 @@ let cube;
 //game state
 let gameState = "start";
 
+//horizontal scrolling camera
+let cameraX = 0;
+
 //create the character
 const gameCharacter = new Character(100, 370, 40, 40);
 
@@ -35,6 +38,9 @@ const gamePlatforms = [
     new Platform(720, 200, 2, "breaking"),
     new Platform(720, 300, 1, "breaking"),
 ];
+
+//position of the next platform
+let nextPlatformX = 850;
 
 //load game assets
 function preload() {
@@ -58,10 +64,17 @@ function draw() {
     //draw the background
     background('skyblue');
 
+    //repeat the clouds
+    let cloudX = (cameraX * 0.2) % width;
+
     //draw the clouds
-    image(cloud1, 50, 40, 120, 60);
-    image(cloud2, 300, 80, 150, 75);
-    image(cloud3, 600, 30, 130, 65);
+    for (let x = -cloudX; x < width; x += width) {
+        image(cloud1, x + 50, 40, 120, 60);
+        image(cloud2, x + 300, 80, 150, 75);
+        image(cloud3, x + 600, 30, 130, 65);
+
+        
+    }
 
     //repeat grass tiles across the canvas
     for (let x = 0; x < width; x += 40) {
@@ -83,11 +96,30 @@ function draw() {
         //move the character
         gameCharacter.move();
 
+        //follow the character horizontally
+        cameraX = max(0, gameCharacter.xPos - width / 2);
+
         //update score
         gameScore.update(oldX, gameCharacter.xPos);
 
         //falling
         gameCharacter.falling(gamePlatforms);
+
+        //generate new platforms
+        if (nextPlatformX < cameraX + width) {
+            //choose a random height
+            let platformY = random(250, 350);
+
+            //choose random platform type
+            let platformType = random(["normal", "moving", "breaking"]);
+
+            gamePlatforms.push(new Platform(nextPlatformX, platformY, 3, platformType));
+            nextPlatformX += 200;
+        }
+
+        // scroll the world horizontally
+        push();
+        translate(-cameraX, 0);
 
         // draw the platforms
         for (let i = 0; i < gamePlatforms.length; i++) {
@@ -97,6 +129,7 @@ function draw() {
 
         //draw the character
         gameCharacter.draw(cube);
+        pop();
         gameScore.draw(gameFont);
     }
 }

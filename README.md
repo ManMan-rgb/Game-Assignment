@@ -44,11 +44,16 @@ while the environment scrolls horizontally.
 - [x] Breaking platforms
 - [x] Simple game character art?
 - [x] Make gd-cube match the actual hitbox
-- [ ] Horizontal scrolling
-- [ ] Keep initial grass platform, but make it where Ground kills you (x for death spot)
-- [ ] Game Over condition and Restart Screen implementations (score + time)
-- [ ] Platform Generation
-- [ ] Optionally some simple platform textures?
+- [x] Horizontal scrolling
+- [x] Platform and cloud generation
+- [x] Random platform heights and types
+- [ ] Uneven grass terrain and gaps
+- [ ] Deadly ground
+- [ ] Game over condition 
+- [ ] Game over screen (score + time)
+- [ ] Restart functionality
+- [ ] Optional platform textures
+- [ ] Final testing
 
 ## Technologies
 
@@ -64,15 +69,25 @@ while the environment scrolls horizontally.
 
 ### Status
 
-Currently in development. Character movement, gravity,
-grass collision automatic jumping and some canvas boundaries are implemented. As well as 3 different types of platforms (normal, moving, & breaking) with collision are working. 
+Currently in development.
+
+Character movement, gravity, automatic jumping,
+grass collision and platform collision are implemented.
 
 The start screen is functional, including a custom font,
 an image-based PLAY button and a transition to gameplay.
-Simple ground textures were implemented.
 
-The scoring system is now implemented and displays the
-player's score during gameplay.
+The scoring system rewards the player for new forward
+progress and remains visible while the world scrolls.
+
+Horizontal scrolling is implemented using a camera
+that follows the character.
+
+Platforms are generated infinitely with random heights
+and three different types (normal, moving and breaking).
+
+The clouds scroll slower than the platforms and repeat
+infinitely to create a sense of depth.
 
 ### Newest Changes Summarized
 
@@ -99,3 +114,17 @@ wow, i feel like a dev already
 - both platforms seem to be working
 
 4. Added some more notes in the code 
+
+### Newest Changes Summarized v3
+
+1. Added horizontal scrolling in 'main.js' using a camera that follows the character.
+
+2. Implemented platform generation as the character moves to the right.
+
+3. Added random platform heights.
+
+4. Added random generation of normal, moving and breaking platforms.
+
+5. Made the clouds scroll.
+
+trust the process (optional) ^-^
