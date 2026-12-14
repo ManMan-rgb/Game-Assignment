@@ -12,7 +12,6 @@ let cloud1;
 let cloud2;
 let cloud3;
 let grass;
-let button;
 let startButton;
 let cube;
 
@@ -48,15 +47,14 @@ function preload() {
     cloud2 = loadImage('assets/cloud2.png');
     cloud3 = loadImage('assets/cloud3.png');
     grass = loadImage('assets/grassMid.png');
-    button = loadImage('assets/play-button.png');
-    gameFont = loadFont('assets/Potato_sans-Black.otf');
+    gameFont = loadFont('assets/PressStart2P-Regular.ttf');
     cube = loadImage('assets/gd-cube.png');
 }
 
 //create the game canvas
 function setup() {
     createCanvas(800, 450);
-    startButton = new Button (button, 340, 200, 120, 50);
+    startButton = new Button (280, 235, 240, 70);
 }
 
 function draw() {
@@ -83,7 +81,7 @@ function draw() {
 
     //start screen
     if (gameState === "start"){
-        gameScreen.startScreen(gameFont);
+        gameScreen.startScreen(gameFont, cube);
         startButton.draw();
     }
 

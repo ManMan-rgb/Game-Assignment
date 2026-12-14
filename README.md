@@ -74,8 +74,8 @@ Currently in development.
 Character movement, gravity, automatic jumping,
 grass collision and platform collision are implemented.
 
-The start screen is functional, including a custom font,
-an image-based PLAY button and a transition to gameplay.
+The start screen has been redesigned with a new pixel font,
+visual controls and a custom PLAY button.
 
 The scoring system rewards the player for new forward
 progress and remains visible while the world scrolls.
@@ -128,3 +128,11 @@ wow, i feel like a dev already
 5. Made the clouds scroll.
 
 trust the process (optional) ^-^
+
+### Newest Changes Summarized v4
+
+1. Redesigned the start screen in 'screen.js'.
+
+2. Added a new font and visual controls.
+
+3. Redesigned the PLAY button in 'button.js'.

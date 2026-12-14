@@ -30,7 +30,7 @@ export default class Score {
 
     draw(gameFont) {
         textFont(gameFont);
-        textSize(24);
+        textSize(12);
         textAlign(LEFT, TOP);
         fill('white');
         text("score: " + this.score, 20, 20);
