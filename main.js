@@ -1,4 +1,4 @@
-//import game classes
+//Import game classes
 import Character from "./character";
 import Screen from "./screen";
 import Button from "./button";
