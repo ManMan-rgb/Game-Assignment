@@ -30,11 +30,27 @@ export default class Score {
 
     draw(gameFont) {
         textFont(gameFont);
-        textSize(12);
+        textSize(26);
         textAlign(LEFT, TOP);
+
+        //dark outline
+        stroke('#101b35');
+        strokeWeight(7);
+
+        //white text
         fill('white');
-        text("score: " + this.score, 20, 20);
+        text("SCORE:" + this.score, 28, 21);
 
+        // yellow bottom half
+        drawingContext.save();
+        drawingContext.beginPath();
+        drawingContext.rect(0, 33, width, 40);
+        drawingContext.clip();
+
+        noStroke();
+        fill('#ffeb00');
+        text("SCORE:" + this.score, 28, 21);
+        
+        drawingContext.restore();   
     }
-
 }

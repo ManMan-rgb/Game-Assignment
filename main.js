@@ -3,6 +3,7 @@ import Screen from "./screen";
 import Button from "./button";
 import Score from "./score";
 import Platform from "./platform";
+import Timer from "./timer";
 
 //font
 let gameFont;
@@ -29,6 +30,9 @@ const gameScreen = new Screen();
 
 //create the score
 const gameScore = new Score();
+
+//create the timer
+const gameTimer = new Timer();
 
 // create the platforms
 const gamePlatforms = [
@@ -129,11 +133,13 @@ function draw() {
         gameCharacter.draw(cube);
         pop();
         gameScore.draw(gameFont);
+        gameTimer.draw(gameFont);
     }
 }
 
 function mouseClicked() {
     if (gameState === "start" && startButton.isHovered()) {
         gameState = "playing";
+        gameTimer.start();
     }
 }
