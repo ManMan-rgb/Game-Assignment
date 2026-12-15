@@ -13,8 +13,11 @@ let cloud1;
 let cloud2;
 let cloud3;
 let grass;
-let startButton;
+let plant;
+let spikes;
+let rock;
 let cube;
+let startButton;
 
 //game state
 let gameState = "start";
@@ -51,8 +54,12 @@ function preload() {
     cloud2 = loadImage('assets/cloud2.png');
     cloud3 = loadImage('assets/cloud3.png');
     grass = loadImage('assets/grassMid.png');
-    gameFont = loadFont('assets/PressStart2P-Regular.ttf');
+    plant = loadImage('assets/plant.png');
+    rock = loadImage('assets/rock.png');
+    spikes = loadImage('assets/spikes.png');
     cube = loadImage('assets/gd-cube.png');
+    gameFont = loadFont('assets/PressStart2P-Regular.ttf');
+    
 }
 
 //create the game canvas
@@ -122,6 +129,30 @@ function draw() {
         // scroll the world horizontally
         push();
         translate(-cameraX, 0);
+
+        //first decoration group
+        image(plant, 20, 360, 50, 50);
+        image(plant, 45, 380, 30, 30);
+        image(rock, 70, 375, 35, 35);
+
+        //triple spikes
+        image(spikes, 220, 360, 50, 50);
+        image(spikes, 250, 360, 50, 50);
+        image(spikes, 280, 360, 50, 50);
+
+        //second decoration group
+        image(plant, 315, 380, 30, 30);
+        image(plant, 340, 360, 50, 50);
+        image(rock, 375, 375, 35, 35);
+
+        //double spikes
+        image(spikes, 520, 360, 50, 50);
+        image(spikes, 550, 360, 50, 50);
+
+        //third decoration group
+        image(rock, 690, 375, 35, 35);
+        image(plant, 725, 360, 50, 50);
+        image(plant, 755, 380, 30, 30);
 
         // draw the platforms
         for (let i = 0; i < gamePlatforms.length; i++) {

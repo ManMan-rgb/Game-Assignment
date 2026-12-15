@@ -48,12 +48,12 @@ while the environment scrolls horizontally.
 - [x] Platform and cloud generation
 - [x] Random platform heights and types
 - [x] Game timer
-- [ ] Uneven grass terrain and gaps
-- [ ] Deadly ground
+- [x] Plants, rocks and spikes
+- [ ] Spike collision
 - [ ] Game over condition 
 - [ ] Game over screen (score + time)
 - [ ] Restart functionality
-- [ ] Optional platform textures
+- [ ] Optional platform textures ???
 - [ ] Final testing
 
 ## Technologies
@@ -91,6 +91,8 @@ and three different types (normal, moving and breaking).
 
 The clouds scroll slower than the platforms and repeat
 infinitely to create a sense of depth.
+
+Plants, rocks and spikes have been added to the ground.
 
 ### Newest Changes Summarized
 
@@ -149,3 +151,9 @@ trust the process (optional) ^-^
 3. Improved the platform design with dark outlines.
 
 The game looks better, but we still can't even die ?-?
+
+### Newest Changes Summarized v6
+
+1. Added plant, rock and spike PNGs in 'assets'.
+
+2. Added plants, rocks and spikes to the ground in 'main.js'.
