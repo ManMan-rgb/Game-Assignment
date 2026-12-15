@@ -3,24 +3,25 @@ export default class Score {
     constructor() {
         this.score = 0;
         this.distance = 0;
-        this.furthestX = null;
+        this.furthestX = 100;
     }
 
-    update(oldX, newX) {
+    //reset the score
+    reset() {
+        this.score = 0;
+        this.distance = 0;
+        this.furthestX = 100;
+    }
+    
+    update(newX) {
 
-        // save the starting position
-        if (this.furthestX === null) {
-
-            this.furthestX = oldX;
-        }
-
-        // only new progress gets counted
+        //only new progress gets counted
         if (newX > this.furthestX) {
             this.distance += newX - this.furthestX;
             this.furthestX = newX;
         }
 
-        // points for every 20 pixels like previously
+        //15 points for every 20 pixels
         while (this.distance >= 20) {
             this.score += 15;
             this.distance -= 20;

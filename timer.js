@@ -2,15 +2,28 @@ export default class Timer {
 
     constructor() {
         this.startTime = 0;
+        this.finalTime = "0:00";
     }
 
     start() {
         this.startTime = millis();
     }
 
-    draw(gameFont) {
+    //calculate elapsed time
+    getTime() {
         let seconds = floor((millis() - this.startTime) / 1000);
         let minutes = floor(seconds / 60);
+
+        return minutes + ":" + nf(seconds % 60, 2);
+    }
+
+    //stop the timer and save the final time
+    stop() {
+        this.finalTime = this.getTime();
+    }
+
+    draw(gameFont) {
+        let time = this.getTime();
 
         textFont(gameFont);
         textSize(26);
@@ -20,8 +33,7 @@ export default class Timer {
         strokeWeight(7);
         fill('white');
 
-        text(minutes + ":" + nf(seconds % 60, 2), 780, 21);
-
+        text(time, 780, 21);
         noStroke();
 
         //yellow bottom half
@@ -31,8 +43,7 @@ export default class Timer {
         drawingContext.clip();
 
         fill('#ffeb00');
-        text(minutes + ":" + nf(seconds % 60, 2), 780, 21);
-
+        text(time, 780, 21);
         drawingContext.restore();
 
         //stopwatch

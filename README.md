@@ -8,7 +8,7 @@ This game is part of the Foundations of Programming
 course at Jönköping University.
 
 The goal is to survive by jumping between platforms
-while the environment scrolls horizontally.
+and avoiding spikes while the environment scrolls horizontally.
 
 ## Controls
 
@@ -20,6 +20,7 @@ while the environment scrolls horizontally.
 
 - Earn 15 points for every 20 pixels moved to the right.
 - Moving left does not increase the score.
+- Returning to a previously reached position does not increase the score.
 - The score is displayed in the top-left corner.
 
 ## Development Progress
@@ -31,7 +32,7 @@ while the environment scrolls horizontally.
 - [x] Character movement (A/D and arrow keys)
 - [x] Gravity and automatic jumping
 - [x] Collision with the grass
-- [x] Canvas boundaries
+- [x] Left boundary
 - [x] Screen class
 - [x] Button class
 - [x] Start screen
@@ -42,17 +43,22 @@ while the environment scrolls horizontally.
 - [x] Platform collision
 - [x] Moving platforms
 - [x] Breaking platforms
-- [x] Simple game character art?
+- [x] Simple game character art
 - [x] Make gd-cube match the actual hitbox
 - [x] Horizontal scrolling
 - [x] Platform and cloud generation
 - [x] Random platform heights and types
 - [x] Game timer
 - [x] Plants, rocks and spikes
-- [ ] Spike collision
-- [ ] Game over condition 
-- [ ] Game over screen (score + time)
-- [ ] Restart functionality
+- [x] Spike class
+- [x] Spike collision
+- [x] Game over condition 
+- [x] Game over screen (score + time)
+- [x] Functional RESTART button
+- [x] Reset game functionality
+- [x] Infinite spike generation
+- [ ] Improve platform and spike generation
+- [ ] Prevent overlapping platforms
 - [ ] Optional platform textures ???
 - [ ] Final testing
 
@@ -93,6 +99,13 @@ The clouds scroll slower than the platforms and repeat
 infinitely to create a sense of depth.
 
 Plants, rocks and spikes have been added to the ground.
+
+Spike collision, game over and restart functionality
+are implemented.
+
+The game over screen displays the final score and time.
+
+Spikes are generated infinitely.
 
 ### Newest Changes Summarized
 
@@ -157,3 +170,19 @@ The game looks better, but we still can't even die ?-?
 1. Added plant, rock and spike PNGs in 'assets'.
 
 2. Added plants, rocks and spikes to the ground in 'main.js'.
+
+### Newest Changes Summarized v7
+
+1. Added the game over screen in 'screen.js'.
+
+2. Added the RESTART button in 'button.js'.
+
+3. Created 'spike.js' and implemented spike collision.
+
+4. Added the final score and time to the game over screen.
+
+5. Implemented restart functionality.
+
+6. Added infinite spike generation.
+
+We can finally die! ^-^

@@ -4,6 +4,7 @@ import Button from "./button";
 import Score from "./score";
 import Platform from "./platform";
 import Timer from "./timer";
+import Spike from "./spike";
 
 //font
 let gameFont;
@@ -21,7 +22,7 @@ let startButton;
 let restartButton;
 
 //game state
-let gameState = "gameover";
+let gameState = "start";
 
 //horizontal scrolling camera
 let cameraX = 0;
@@ -38,16 +39,17 @@ const gameScore = new Score();
 //create the timer
 const gameTimer = new Timer();
 
-// create the platforms
-const gamePlatforms = [
-    new Platform(100, 300, 3, "normal"),
-    new Platform(300, 250, 1, "moving"),
-    new Platform(720, 200, 2, "breaking"),
-    new Platform(720, 300, 1, "breaking"),
-];
+//create the platform array
+const gamePlatforms = [];
+
+//create the spike array
+const gameSpikes = [];
 
 //position of the next platform
 let nextPlatformX = 850;
+
+//position of the next spike
+let nextSpikeX = 1000;
 
 //load game assets
 function preload() {
@@ -98,15 +100,12 @@ function draw() {
 
     //game over screen
     if (gameState === "gameover") {
-        gameScreen.gameOverScreen(gameFont, cube, plant, rock, spikes);
+        gameScreen.gameOverScreen(gameFont, cube, plant, rock, spikes, gameScore.score, gameTimer.finalTime);
         restartButton.draw();
     }
 
     //playing screen
     if (gameState === "playing") {
-
-        //save old position
-        let oldX = gameCharacter.xPos;
 
         //move the character
         gameCharacter.move();
@@ -115,10 +114,22 @@ function draw() {
         cameraX = max(0, gameCharacter.xPos - width / 2);
 
         //update score
-        gameScore.update(oldX, gameCharacter.xPos);
+        gameScore.update(gameCharacter.xPos);
 
         //falling
         gameCharacter.falling(gamePlatforms);
+
+        //check collision with spikes
+        for (let i = 0; i < gameSpikes.length; i++) {
+
+            if (gameSpikes[i].checkCollision(gameCharacter)) {
+
+                gameTimer.stop();
+                gameState = "gameover";
+                break;
+
+            }
+        }
 
         //generate new platforms
         if (nextPlatformX < cameraX + width) {
@@ -132,6 +143,15 @@ function draw() {
             nextPlatformX += 200;
         }
 
+        //generate new spikes
+        if (nextSpikeX < cameraX + width) {
+
+            gameSpikes.push(new Spike(nextSpikeX, 360, 50, 50));
+
+            nextSpikeX += random(250, 400);
+
+        }
+
         // scroll the world horizontally
         push();
         translate(-cameraX, 0);
@@ -141,19 +161,10 @@ function draw() {
         image(plant, 45, 380, 30, 30);
         image(rock, 70, 375, 35, 35);
 
-        //triple spikes
-        image(spikes, 220, 360, 50, 50);
-        image(spikes, 250, 360, 50, 50);
-        image(spikes, 280, 360, 50, 50);
-
         //second decoration group
         image(plant, 315, 380, 30, 30);
         image(plant, 340, 360, 50, 50);
         image(rock, 375, 375, 35, 35);
-
-        //double spikes
-        image(spikes, 520, 360, 50, 50);
-        image(spikes, 550, 360, 50, 50);
 
         //third decoration group
         image(rock, 690, 375, 35, 35);
@@ -166,6 +177,11 @@ function draw() {
             gamePlatforms[i].draw();
         }
 
+        //draw the spikes
+        for (let i = 0; i < gameSpikes.length; i++) {
+            gameSpikes[i].draw(spikes);
+        }
+
         //draw the character
         gameCharacter.draw(cube);
         pop();
@@ -174,14 +190,56 @@ function draw() {
     }
 }
 
+//reset the game
+function resetGame() {
+
+    gameCharacter.reset();
+    gameScore.reset();
+
+    //reset the camera
+    cameraX = 0;
+
+    //remove old platforms
+    gamePlatforms.length = 0;
+
+    //restore the starting platforms
+    gamePlatforms.push(
+        new Platform(100, 300, 3, "normal"),
+        new Platform(300, 250, 1, "moving"),
+        new Platform(720, 200, 2, "breaking"),
+        new Platform(720, 300, 1, "breaking")
+    );
+
+    //reset platform generation
+    nextPlatformX = 850;
+
+    //reset the spikes
+    gameSpikes.length = 0;
+
+    gameSpikes.push(
+        new Spike(220, 360, 50, 50),
+        new Spike(250, 360, 50, 50),
+        new Spike(280, 360, 50, 50),
+        new Spike(520, 360, 50, 50),
+        new Spike(550, 360, 50, 50)
+    );
+
+    nextSpikeX = 1000;
+
+    //restart the timer
+    gameTimer.start();
+
+    gameState = "playing";
+}
+
 function mouseClicked() {
 
     if (gameState === "start" && startButton.isHovered()) {
-        gameState = "playing";
-        gameTimer.start();
+        resetGame();
     }
 
     else if (gameState === "gameover" && restartButton.isHovered()) {
-        gameState = "start";
+        resetGame();
     }
+
 }

@@ -130,7 +130,7 @@ export default class Screen {
         triangle(451, 357, 464, 357, 457, 347);
     }
 
-    gameOverScreen(gameFont, cube, plant, rock, spikes) {
+    gameOverScreen(gameFont, cube, plant, rock, spikes, finalScore, finalTime) {
 
         textFont(gameFont);
         textAlign(CENTER, CENTER);
@@ -194,8 +194,8 @@ export default class Screen {
         stroke('#172b45');
         strokeWeight(6);
         fill('#ffeb00');
-        text('450', 305, 238);
-        text('0:32', 495, 238);
+        text(finalScore, 305, 238);
+        text(finalTime, 495, 238);
 
         //decorative platforms
         stroke('#101b35');

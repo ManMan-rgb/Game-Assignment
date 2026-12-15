@@ -41,12 +41,12 @@ export default class Platform {
     // draw the platform
     draw() {
 
-        noStroke();
-
         // don't draw the broken platform
         if (this.isBroken) {
             return;
         }
+
+        noStroke();
 
         // choose the corresponding platform color
         let topColor; 
