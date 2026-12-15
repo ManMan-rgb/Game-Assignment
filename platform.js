@@ -1,4 +1,3 @@
-
 export default class Platform {
 
     // create the platform
@@ -17,8 +16,8 @@ export default class Platform {
         this.isBroken = false;
 
         this.xStart = x;
-        this.xSpeed = 10;
-        this.xDistance = 200;
+        this.xSpeed = 2;
+        this.xDistance = 60;
 
     }
 
@@ -30,7 +29,7 @@ export default class Platform {
             this.x += this.xSpeed;
 
             // reverse direction if the platform is at the end of its range
-            if (this.x > this.xStart + this.xDistance || this.x < this.xStart) {
+            if (this.x >= this.xStart + this.xDistance || this.x <= this.xStart) {
                 
                 this.xSpeed *= -1;
             }
@@ -42,12 +41,12 @@ export default class Platform {
     // draw the platform
     draw() {
 
-        noStroke();
-
         // don't draw the broken platform
         if (this.isBroken) {
             return;
         }
+
+        noStroke();
 
         // choose the corresponding platform color
         let topColor; 
@@ -88,6 +87,14 @@ export default class Platform {
             rect(blockX, this.y + 8, this.blockWidth, 12);
 
         }
+
+        //dark platform outline
+        noFill();
+        stroke('#101b35');
+        strokeWeight(3);
+        rect(this.x, this.y, this.width, this.height, 3);
+
+        noStroke();
 
     }
 
