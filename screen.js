@@ -248,9 +248,7 @@ export default class Screen {
         image(rock, 60, 370, 45, 40);
 
         //triple spikes
-        image(spikes, 230, 360, 50, 50);
-        image(spikes, 270, 360, 50, 50);
-        image(spikes, 310, 360, 50, 50);
+        image(spikes, 180, 360, 50, 50);
 
         //middle decorations
         image(plant, 350, 365, 45, 45);
@@ -259,7 +257,6 @@ export default class Screen {
 
         //double spikes
         image(spikes, 560, 360, 50, 50);
-        image(spikes, 600, 360, 50, 50);
 
         //right decorations
         image(rock, 690, 370, 45, 40);

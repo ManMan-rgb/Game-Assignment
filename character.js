@@ -10,7 +10,7 @@ export default class Character {
         this.height = height;
         this.xSpeed = 5;
         this.ySpeed = 0;
-        this.gravity = 0.5;
+        this.gravity = 0.8;
     }
 
     //reset the character
@@ -54,14 +54,12 @@ export default class Character {
         // check collision with platforms
         for (let i = 0; i < platforms.length; i++) {
 
-            if (
-                platforms[i].isBroken === false &&
+            if (platforms[i].isBroken === false &&
                 this.ySpeed > 0 &&
                 previousY + this.height <= platforms[i].y &&
                 this.yPos + this.height >= platforms[i].y &&
                 this.xPos + this.width > platforms[i].x &&
-                this.xPos < platforms[i].x + platforms[i].width
-            ) {
+                this.xPos < platforms[i].x + platforms[i].width) {
 
                 // collision detected, set the character's position to the top of the platform
                 this.yPos = platforms[i].y - this.height;
@@ -73,27 +71,24 @@ export default class Character {
                     platforms[i].isBroken = true;
                     
                 }
-
                 break;
             }
-    }
+        }
 
-    // collision with the grass
-    if (this.yPos + this.height >= 410) {
+        // collision with the grass
+        if (this.yPos + this.height >= 410) {
 
-        this.yPos = 410 - this.height;
-        
-        this.jump();
+            this.yPos = 410 - this.height;
+            
+            this.jump();
 
-    }
+        }
 
     }
 
     //automatic jump
     jump() {
-        
-        this.ySpeed = -12;
-
+        this.ySpeed = -15;
     }
 
 }

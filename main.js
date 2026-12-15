@@ -48,9 +48,6 @@ const gameSpikes = [];
 //position of the next platform
 let nextPlatformX = 850;
 
-//position of the next spike
-let nextSpikeX = 1000;
-
 //load game assets
 function preload() {
     cloud1 = loadImage('assets/cloud1.png');
@@ -131,45 +128,54 @@ function draw() {
             }
         }
 
-        //generate new platforms
+        //generate new platforms and spikes
         if (nextPlatformX < cameraX + width) {
-            //choose a random height
-            let platformY = random(250, 350);
 
-            //choose random platform type
+            let platformY = random(280, 350);
             let platformType = random(["normal", "moving", "breaking"]);
 
-            gamePlatforms.push(new Platform(nextPlatformX, platformY, 3, platformType));
+            //choose platform size
+            let blockCount = 3;
+
+            if (platformType === "moving") {
+                blockCount = 1;
+            }
+
+            if (platformType === "breaking") {
+                blockCount = 2;
+            }
+
+            gamePlatforms.push(new Platform(nextPlatformX, platformY, blockCount, platformType));
+            
+            //generate spikes under every platform
+            gameSpikes.push(new Spike(nextPlatformX + 10, 360, 50, 50));
+            gameSpikes.push(new Spike(nextPlatformX + 60, 360, 50, 50));
+
             nextPlatformX += 200;
-        }
-
-        //generate new spikes
-        if (nextSpikeX < cameraX + width) {
-
-            gameSpikes.push(new Spike(nextSpikeX, 360, 50, 50));
-
-            nextSpikeX += random(250, 400);
-
         }
 
         // scroll the world horizontally
         push();
         translate(-cameraX, 0);
 
-        //first decoration group
-        image(plant, 20, 360, 50, 50);
-        image(plant, 45, 380, 30, 30);
-        image(rock, 70, 375, 35, 35);
+        //repeat ground decorations
+        for (let x = 0; x < cameraX + width; x += 800) {
 
-        //second decoration group
-        image(plant, 315, 380, 30, 30);
-        image(plant, 340, 360, 50, 50);
-        image(rock, 375, 375, 35, 35);
+            //first decoration group
+            image(plant, x + 20, 360, 50, 50);
+            image(plant, x + 45, 380, 30, 30);
+            image(rock, x + 70, 375, 35, 35);
 
-        //third decoration group
-        image(rock, 690, 375, 35, 35);
-        image(plant, 725, 360, 50, 50);
-        image(plant, 755, 380, 30, 30);
+            //second decoration group
+            image(plant, x + 315, 380, 30, 30);
+            image(plant, x + 340, 360, 50, 50);
+            image(rock, x + 375, 375, 35, 35);
+
+            //third decoration group
+            image(rock, x + 690, 375, 35, 35);
+            image(plant, x + 725, 360, 50, 50);
+            image(plant, x + 755, 380, 30, 30);
+        }
 
         // draw the platforms
         for (let i = 0; i < gamePlatforms.length; i++) {
@@ -218,13 +224,10 @@ function resetGame() {
 
     gameSpikes.push(
         new Spike(220, 360, 50, 50),
-        new Spike(250, 360, 50, 50),
-        new Spike(280, 360, 50, 50),
+        new Spike(270, 360, 50, 50),
         new Spike(520, 360, 50, 50),
-        new Spike(550, 360, 50, 50)
+        new Spike(570, 360, 50, 50)
     );
-
-    nextSpikeX = 1000;
 
     //restart the timer
     gameTimer.start();

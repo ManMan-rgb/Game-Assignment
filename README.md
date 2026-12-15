@@ -57,10 +57,9 @@ and avoiding spikes while the environment scrolls horizontally.
 - [x] Functional RESTART button
 - [x] Reset game functionality
 - [x] Infinite spike generation
-- [ ] Improve platform and spike generation
-- [ ] Prevent overlapping platforms
-- [ ] Optional platform textures ???
-- [ ] Final testing
+- [x] Improve platform and spike generation
+- [x] Prevent overlapping platforms
+- [ ] Final testing finalllyyyy (˶ˆᗜˆ˵)
 
 ## Technologies
 
@@ -106,6 +105,12 @@ are implemented.
 The game over screen displays the final score and time.
 
 Spikes are generated infinitely.
+
+Platform and spike generation have been improved.
+
+Ground decorations now repeat infinitely.
+
+Jump speed and platform sizes have been adjusted.
 
 ### Newest Changes Summarized
 
@@ -186,3 +191,15 @@ The game looks better, but we still can't even die ?-?
 6. Added infinite spike generation.
 
 We can finally die! ^-^
+
+### Newest Changes Summarized v8
+
+1. Fixed overlapping moving platforms.
+
+2. Improved platform and spike generation.
+
+3. Added infinite ground decorations.
+
+4. Adjusted platform sizes and jump speed.
+
+5. Increased the game difficulty.
