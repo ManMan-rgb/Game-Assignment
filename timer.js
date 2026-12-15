@@ -1,19 +1,26 @@
 export default class Timer {
 
+    //set the starting and final time
     constructor() {
         this.startTime = 0;
         this.finalTime = "0:00";
     }
 
+    //save the time when the game starts
     start() {
         this.startTime = millis();
     }
 
     //calculate elapsed time
     getTime() {
+
+        //convert milliseconds to seconds
         let seconds = floor((millis() - this.startTime) / 1000);
+
+        //convert seconds to minutes
         let minutes = floor(seconds / 60);
 
+        //format the time as minutes and seconds
         return minutes + ":" + nf(seconds % 60, 2);
     }
 
@@ -24,12 +31,16 @@ export default class Timer {
 
     //draw the timer on the screen
     draw(gameFont) {
+
+        //get the current elapsed time
         let time = this.getTime();
 
+        //text settings
         textFont(gameFont);
         textSize(26);
         textAlign(RIGHT, TOP);
 
+        //dark outline and white text
         stroke('#172b45');
         strokeWeight(7);
         fill('white');
@@ -37,17 +48,20 @@ export default class Timer {
         text(time, 780, 21);
         noStroke();
 
-        //yellow bottom half
+        //limit the drawing area to the bottom half
         drawingContext.save();
         drawingContext.beginPath();
         drawingContext.rect(680, 33, 120, 40);
         drawingContext.clip();
 
+        //yellow bottom half
         fill('#ffeb00');
         text(time, 780, 21);
+
+        //restore the drawing area
         drawingContext.restore();
 
-        //stopwatch
+        //draw the stopwatch
         stroke('#172b45');
         strokeWeight(3);
         fill('#ffcc00');

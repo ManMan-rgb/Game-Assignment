@@ -1,30 +1,35 @@
 export default class Screen {
 
+    //draw the start screen
     startScreen(gameFont, cube) {
 
+        //text settings
         textFont(gameFont);
         textAlign(CENTER, CENTER);
 
-        //title
+        //title shadow and outline
         textSize(48);
         stroke('#172b45');
         strokeWeight(8);
         fill('#172b45');
         text('PLATFORMER', 400, 115);
 
+        //white title
         fill('white');
         text('PLATFORMER', 400, 110);
 
-        //yellow bottom half
+        //limit the drawing area to the bottom half
         drawingContext.save();
         drawingContext.beginPath();
         drawingContext.rect(0, 110, 800, 40);
         drawingContext.clip();
+
+        //yellow bottom half
         fill('#ffcc00');
         text('PLATFORMER', 400, 110);
         drawingContext.restore();
 
-        //subtitle ribbon
+        //draw the subtitle ribbon
         strokeWeight(3);
         fill('white');
         beginShape();
@@ -36,6 +41,7 @@ export default class Screen {
         vertex(245, 165);
         endShape(CLOSE);
 
+        //subtitle text
         noStroke();
         fill('#172b45');
         textSize(14);
@@ -58,19 +64,22 @@ export default class Screen {
         bezierVertex(80, 189, 72, 200, 65, 210);
         endShape(CLOSE);
 
+        //draw the character
         image(cube, 100, 140, 45, 45);
 
-        //platforms
+        //green platform
         fill('#cf8e51');
         rect(50, 250, 130, 20);
         fill('#79c34f');
         rect(50, 250, 130, 8);
 
+        //blue platform
         fill('#2864a5');
         rect(580, 190, 45, 20);
         fill('#4da6ff');
         rect(580, 190, 45, 8);
 
+        //red platforms
         fill('#a83232');
         rect(690, 185, 90, 20);
         rect(690, 280, 50, 20);
@@ -78,7 +87,7 @@ export default class Screen {
         rect(690, 185, 90, 8);
         rect(690, 280, 50, 8);
 
-        //button decorations
+        //yellow decorations around the play button
         fill('#ffe34d');
         quad(238, 210, 246, 205, 264, 228, 259, 232);
         quad(225, 228, 229, 220, 259, 239, 256, 243);
@@ -106,7 +115,7 @@ export default class Screen {
         rect(180, 330, 240, 45, 12);
         rect(435, 330, 185, 45, 12);
 
-        //keyboard keys
+        //keyboard key boxes
         fill('white');
         stroke('#172b45');
         rect(195, 340, 25, 25, 4);
@@ -130,32 +139,36 @@ export default class Screen {
         triangle(451, 357, 464, 357, 457, 347);
     }
 
+    //draw the game over screen
     gameOverScreen(gameFont, cube, plant, rock, spikes, finalScore, finalTime) {
 
+        //text settings
         textFont(gameFont);
         textAlign(CENTER, CENTER);
 
-        //title shadow
+        //title shadow and outline
         textSize(48);
         stroke('#172b45');
         strokeWeight(8);
         fill('#172b45');
         text('GAME OVER', 400, 95);
 
-        //white upper half
+        //white title
         fill('white');
         text('GAME OVER', 400, 90);
 
-        //red bottom half
+        //limit the drawing area to the bottom half
         drawingContext.save();
         drawingContext.beginPath();
         drawingContext.rect(0, 90, 800, 40);
         drawingContext.clip();
+
+        //red bottom half
         fill('#ff4444');
         text('GAME OVER', 400, 90);
         drawingContext.restore();
 
-        //subtitle ribbon
+        //draw the subtitle ribbon
         stroke('#172b45');
         strokeWeight(3);
         fill('white');
@@ -182,14 +195,14 @@ export default class Screen {
         rect(220, 180, 170, 85, 10);
         rect(410, 180, 170, 85, 10);
 
-        //labels
+        //score and time labels
         noStroke();
         fill('#172b45');
         textSize(16);
         text('SCORE', 305, 200);
         text('TIME', 495, 200);
 
-        //score and time values
+        //display the final score and time
         textSize(30);
         stroke('#172b45');
         strokeWeight(6);
@@ -197,7 +210,7 @@ export default class Screen {
         text(finalScore, 305, 238);
         text(finalTime, 495, 238);
 
-        //decorative platforms
+        //decorative platform outlines
         stroke('#101b35');
         strokeWeight(3);
 
@@ -228,11 +241,15 @@ export default class Screen {
         rect(707, 287, 41, 8);
         noStroke();
 
-        //character
+        //save the drawing coordinates
         push();
+
+        //position and rotate the character
         translate(155, 380);
         rotate(radians(10));
         image(cube, -25, -25, 50, 50);
+
+        //restore the drawing coordinates
         pop();
 
         //white impact lines
@@ -243,22 +260,22 @@ export default class Screen {
         quad(115, 332, 122, 327, 134, 345, 129, 350);
         quad(130, 324, 137, 321, 145, 339, 139, 343);
 
-        //ground decorations
+        //left ground decorations
         image(plant, 20, 350, 60, 60);
         image(rock, 60, 370, 45, 40);
 
-        //triple spikes
+        //left spikes
         image(spikes, 180, 360, 50, 50);
 
-        //middle decorations
+        //middle ground decorations
         image(plant, 350, 365, 45, 45);
         image(plant, 390, 350, 60, 60);
         image(rock, 425, 370, 45, 40);
 
-        //double spikes
+        //right spikes
         image(spikes, 560, 360, 50, 50);
 
-        //right decorations
+        //right ground decorations
         image(rock, 690, 370, 45, 40);
         image(plant, 735, 350, 60, 60);
     }
