@@ -61,6 +61,7 @@ export default class Button {
         }
     }
 
+    //check if mouse is hovering over the button
     isHovered() {
         return(
             mouseX >= this.x &&

@@ -22,6 +22,7 @@ export default class Timer {
         this.finalTime = this.getTime();
     }
 
+    //draw the timer on the screen
     draw(gameFont) {
         let time = this.getTime();
 

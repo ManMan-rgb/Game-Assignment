@@ -235,6 +235,7 @@ function resetGame() {
     gameState = "playing";
 }
 
+//handle mouse clicks
 function mouseClicked() {
 
     if (gameState === "start" && startButton.isHovered()) {
