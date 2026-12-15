@@ -47,6 +47,7 @@ while the environment scrolls horizontally.
 - [x] Horizontal scrolling
 - [x] Platform and cloud generation
 - [x] Random platform heights and types
+- [x] Game timer
 - [ ] Uneven grass terrain and gaps
 - [ ] Deadly ground
 - [ ] Game over condition 
@@ -79,6 +80,8 @@ visual controls and a custom PLAY button.
 
 The scoring system rewards the player for new forward
 progress and remains visible while the world scrolls.
+
+The game timer displays the elapsed time since pressing PLAY.
 
 Horizontal scrolling is implemented using a camera
 that follows the character.
@@ -136,3 +139,13 @@ trust the process (optional) ^-^
 2. Added a new font and visual controls.
 
 3. Redesigned the PLAY button in 'button.js'.
+
+### Newest Changes Summarized v5
+
+1. Redesigned the score display in 'score.js'.
+
+2. Added a game timer with a stopwatch icon in 'timer.js'.
+
+3. Improved the platform design with dark outlines.
+
+The game looks better, but we still can't even die ?-?

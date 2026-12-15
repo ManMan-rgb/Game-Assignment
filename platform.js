@@ -27,7 +27,7 @@ export default class Platform {
         if (this.type === "moving") {
 
             this.x += this.xSpeed;
-''
+
             // reverse direction if the platform is at the end of its range
             if (this.x > this.xStart + this.xDistance || this.x < this.xStart) {
                 
@@ -87,6 +87,14 @@ export default class Platform {
             rect(blockX, this.y + 8, this.blockWidth, 12);
 
         }
+
+        //dark platform outline
+        noFill();
+        stroke('#101b35');
+        strokeWeight(3);
+        rect(this.x, this.y, this.width, this.height, 3);
+
+        noStroke();
 
     }
 

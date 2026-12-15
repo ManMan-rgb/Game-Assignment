@@ -87,6 +87,18 @@ export default class Screen {
         quad(540, 290, 570, 294, 566, 303, 540, 295);
         quad(540, 300, 560, 316, 554, 323, 536, 305);
 
+        //dark platform outlines
+        noFill();
+        stroke('#101b35');
+        strokeWeight(3);
+
+        rect(50, 250, 130, 20, 3);
+        rect(580, 190, 45, 20, 3);
+        rect(690, 185, 90, 20, 3);
+        rect(690, 280, 50, 20, 3);
+
+        noStroke();
+
         //controls boxes
         noFill();
         stroke('white');
