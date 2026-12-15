@@ -129,4 +129,140 @@ export default class Screen {
         triangle(310, 352, 297, 345, 297, 359);
         triangle(451, 357, 464, 357, 457, 347);
     }
+
+    gameOverScreen(gameFont, cube, plant, rock, spikes) {
+
+        textFont(gameFont);
+        textAlign(CENTER, CENTER);
+
+        //title shadow
+        textSize(48);
+        stroke('#172b45');
+        strokeWeight(8);
+        fill('#172b45');
+        text('GAME OVER', 400, 95);
+
+        //white upper half
+        fill('white');
+        text('GAME OVER', 400, 90);
+
+        //red bottom half
+        drawingContext.save();
+        drawingContext.beginPath();
+        drawingContext.rect(0, 90, 800, 40);
+        drawingContext.clip();
+        fill('#ff4444');
+        text('GAME OVER', 400, 90);
+        drawingContext.restore();
+
+        //subtitle ribbon
+        stroke('#172b45');
+        strokeWeight(3);
+        fill('white');
+
+        beginShape();
+        vertex(235, 130);
+        vertex(565, 130);
+        vertex(555, 145);
+        vertex(565, 160);
+        vertex(235, 160);
+        vertex(245, 145);
+        endShape(CLOSE);
+
+        //subtitle text
+        noStroke();
+        fill('#172b45');
+        textSize(14);
+        text('YOU HIT A SPIKE!', 400, 145);
+
+        //score and time boxes
+        stroke('#172b45');
+        strokeWeight(4);
+        fill('#d4f1fa');
+        rect(220, 180, 170, 85, 10);
+        rect(410, 180, 170, 85, 10);
+
+        //labels
+        noStroke();
+        fill('#172b45');
+        textSize(16);
+        text('SCORE', 305, 200);
+        text('TIME', 495, 200);
+
+        //score and time values
+        textSize(30);
+        stroke('#172b45');
+        strokeWeight(6);
+        fill('#ffeb00');
+        text('450', 305, 238);
+        text('0:32', 495, 238);
+
+        //decorative platforms
+        stroke('#101b35');
+        strokeWeight(3);
+
+        //green platform
+        fill('#cf8e51');
+        rect(45, 275, 115, 20, 3);
+        noStroke();
+        fill('#79c34f');
+        rect(47, 277, 111, 8);
+
+        //blue platform
+        stroke('#101b35');
+        fill('#2864a5');
+        rect(615, 195, 40, 20, 3);
+        noStroke();
+        fill('#4da6ff');
+        rect(617, 197, 36, 8);
+
+        //red platforms
+        stroke('#101b35');
+        fill('#a83232');
+        rect(705, 180, 85, 20, 3);
+        rect(705, 285, 45, 20, 3);
+
+        noStroke();
+        fill('#ff0000');
+        rect(707, 182, 81, 8);
+        rect(707, 287, 41, 8);
+        noStroke();
+
+        //character
+        push();
+        translate(155, 380);
+        rotate(radians(10));
+        image(cube, -25, -25, 50, 50);
+        pop();
+
+        //white impact lines
+        noStroke();
+        fill('white');
+
+        quad(105, 350, 110, 343, 126, 356, 123, 361);
+        quad(115, 332, 122, 327, 134, 345, 129, 350);
+        quad(130, 324, 137, 321, 145, 339, 139, 343);
+
+        //ground decorations
+        image(plant, 20, 350, 60, 60);
+        image(rock, 60, 370, 45, 40);
+
+        //triple spikes
+        image(spikes, 230, 360, 50, 50);
+        image(spikes, 270, 360, 50, 50);
+        image(spikes, 310, 360, 50, 50);
+
+        //middle decorations
+        image(plant, 350, 365, 45, 45);
+        image(plant, 390, 350, 60, 60);
+        image(rock, 425, 370, 45, 40);
+
+        //double spikes
+        image(spikes, 560, 360, 50, 50);
+        image(spikes, 600, 360, 50, 50);
+
+        //right decorations
+        image(rock, 690, 370, 45, 40);
+        image(plant, 735, 350, 60, 60);
+    }
 }

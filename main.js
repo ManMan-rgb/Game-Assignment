@@ -18,9 +18,10 @@ let spikes;
 let rock;
 let cube;
 let startButton;
+let restartButton;
 
 //game state
-let gameState = "start";
+let gameState = "gameover";
 
 //horizontal scrolling camera
 let cameraX = 0;
@@ -66,6 +67,7 @@ function preload() {
 function setup() {
     createCanvas(800, 450);
     startButton = new Button (280, 235, 240, 70);
+    restartButton = new Button(265, 290, 270, 55, "RESTART");
 }
 
 function draw() {
@@ -79,10 +81,8 @@ function draw() {
     //draw the clouds
     for (let x = -cloudX; x < width; x += width) {
         image(cloud1, x + 50, 40, 120, 60);
-        image(cloud2, x + 300, 80, 150, 75);
+        image(cloud2, x + 340, 5, 120, 55);
         image(cloud3, x + 600, 30, 130, 65);
-
-        
     }
 
     //repeat grass tiles across the canvas
@@ -94,6 +94,12 @@ function draw() {
     if (gameState === "start"){
         gameScreen.startScreen(gameFont, cube);
         startButton.draw();
+    }
+
+    //game over screen
+    if (gameState === "gameover") {
+        gameScreen.gameOverScreen(gameFont, cube, plant, rock, spikes);
+        restartButton.draw();
     }
 
     //playing screen
@@ -169,8 +175,13 @@ function draw() {
 }
 
 function mouseClicked() {
+
     if (gameState === "start" && startButton.isHovered()) {
         gameState = "playing";
         gameTimer.start();
+    }
+
+    else if (gameState === "gameover" && restartButton.isHovered()) {
+        gameState = "start";
     }
 }
